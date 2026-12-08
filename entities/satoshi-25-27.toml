@@ -1,0 +1,1312 @@
+name = "Satoshi 25/27 nodes with a non-standard handshake"
+summary = "Hundreds of addresses on AWS, Google Cloud, Hetzner and DigitalOcean that advertise Bitcoin Core 25.0, 25.1 or 27.1 and ignore the version message's relay flag, and that getaddr fingerprinting maps to far fewer underlying nodes."
+added = 2025-01-08
+tags = ["ignores-relay-flag", "non-standard-handshake"]
+user_agents = ["/Satoshi:25.0.0/", "/Satoshi:25.1.0/", "/Satoshi:27.1.0/"]
+
+description = """
+An entity operating across multiple cloud providers,
+including AWS, Google Cloud, Hetzner and DigitalOcean.
+
+The peers exhibit several unusual characteristics:
+
+- Ignore the transaction relay flag (fRelay).
+- Advertise protocol version 70016 while behaving like 70015.
+- Incorrectly negotiate wtxidrelay and addrv2.
+- Reflect the supplied destination address in addrMe.
+- Return nearly identical getaddr responses across groups
+  of IP addresses.
+- Refuse repeated connections from the same IP address
+  within approximately 60 seconds.
+
+Getaddr fingerprinting suggests that hundreds of IP
+addresses may correspond to a substantially smaller
+number of underlying nodes.
+
+The behaviour was first seen in debug logs on 2025-01-08.
+The address list was last updated on 2026-12-07.
+"""
+
+[[references]]
+url = "https://bnoc.xyz/t/satoshi-25-0-0-and-satoshi-25-1-0-clients-disrespecting-frelay/17"
+title = "bnoc.xyz: /Satoshi:25.0.0/ and /Satoshi:25.1.0/ clients disrespecting fRelay"
+date = 2025-10-13
+
+[[references]]
+url = "https://antoinep.com/posts/misbehaving_nodes/"
+title = "Antoine Poinsot: Misbehaving nodes investigation"
+date = 2025-09-05
+
+[[networks]]
+cidr = "3.112.182.18"
+added = 2026-12-07
+
+[[networks]]
+cidr = "13.228.81.138"
+added = 2026-12-07
+
+[[networks]]
+cidr = "13.250.236.220"
+added = 2026-12-07
+
+[[networks]]
+cidr = "18.143.122.163"
+added = 2026-12-07
+
+[[networks]]
+cidr = "18.176.124.43"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.39.3.121"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.64.101.4"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.64.109.126"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.64.123.98"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.64.138.114"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.64.144.84"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.64.149.89"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.64.211.116"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.64.213.1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.64.243.112"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.64.249.186"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.65.1.189"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.65.152.209"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.65.169.182"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.65.239.250"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.95.165.1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.96.233.167"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.97.246.8"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.101.85.110"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.106.78.170"
+added = 2026-12-07
+
+[[networks]]
+cidr = "34.116.100.82"
+added = 2026-12-07
+
+[[networks]]
+cidr = "35.159.179.40"
+added = 2026-12-07
+
+[[networks]]
+cidr = "35.185.135.240"
+added = 2026-12-07
+
+[[networks]]
+cidr = "35.198.49.11"
+added = 2026-12-07
+
+[[networks]]
+cidr = "35.199.86.139"
+added = 2026-12-07
+
+[[networks]]
+cidr = "35.228.210.193"
+added = 2026-12-07
+
+[[networks]]
+cidr = "35.228.230.233"
+added = 2026-12-07
+
+[[networks]]
+cidr = "35.247.235.180"
+added = 2026-12-07
+
+[[networks]]
+cidr = "44.235.188.165"
+added = 2026-12-07
+
+[[networks]]
+cidr = "52.26.156.29"
+added = 2026-12-07
+
+[[networks]]
+cidr = "54.238.28.187"
+added = 2026-12-07
+
+[[networks]]
+cidr = "64.227.76.172"
+added = 2026-12-07
+
+[[networks]]
+cidr = "116.203.166.22"
+added = 2026-12-07
+
+[[networks]]
+cidr = "159.223.229.150"
+added = 2026-12-07
+
+[[networks]]
+cidr = "177.71.134.138"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2400:6180:100:d0::2913:a001"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2400:6180:100:d0::2913:a002"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2400:6180:100:d0::2913:b001"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2400:6180:100:d0::2913:b002"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2406:da11:169:b00::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2406:da12:ce1:f000::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2406:da14:335:b600::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2406:da18:9f1:f300::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2406:da1a:5b2:ea00::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2406:da1c:50b:cd00::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2406:da1e:a4e:8a00::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4000:2ee2::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4000:2ee2:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4000:4c5a::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4000:4c5a:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4001:2d1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4001:2d1:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4001:f7a::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4001:f7a:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4001:f94::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4001:f94:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4010:b0::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4010:b0:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4010:303::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4010:303:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4010:32c::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4010:32c:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4010:454::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4010:454:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4010:b7a::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4010:b7a:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4020:b3::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4020:b3:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4020:8ba::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4020:8ba:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4020:9476::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4020:9476:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4021:33::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4021:33:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4021:4e5::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4021:4e5:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4030:5934::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4030:5934:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4030:5c65::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4030:5c65:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4030:9a10::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4030:9a10:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4030:df99::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4030:df99:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4030:e231::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4030:e231:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4040:40::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4040:40:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4040:b77::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4040:b77:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4040:9df6::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4040:9df6:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4041:4b6::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4041:4b6:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4041:556::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4041:556:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4050:78a::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4050:78a:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4051:68::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4051:68:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4051:1f9::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4051:1f9:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4051:3e3::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4051:3e3:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4051:6a8::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4051:6a8:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4060:34e::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4060:34e:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4060:40b::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4060:40b:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4060:77c::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4060:77c:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4060:dfe::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4060:dfe:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4060:fcb8::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4060:fcb8:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4080:5c2::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4080:5c2:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4080:bb0d::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4080:bb0d:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4081:5be::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4081:5be:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4081:657::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4081:657:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4081:786::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4081:786:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4090:539::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4090:539:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4090:5db::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4090:5db:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4090:6f9::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4090:6f9:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4091:22b::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4091:22b:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4091:4db::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4091:4db:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40a0:5989::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40a0:98ea::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40a0:b191::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40a0:be9b::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40a1:7e5::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40b0:424c::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40b0:424c:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40b0:5321::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40b0:5321:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40b0:6fe5::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40b0:6fe5:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40b1:17d::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40b1:17d:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40b1:394::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40b1:394:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40c0:294::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40c0:294:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40c0:91a::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40c0:91a:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40c0:5470::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40c0:5470:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40c0:c6c3::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40c0:c6c3:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40c0:f471::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40c0:f471:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40d0:19a::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40d0:1b4::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40d0:687::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40d0:a52::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40d1:4c9::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40e0:22a::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40e0:22a:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40e0:1756::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40e0:1756:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40e0:2d2e::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40e0:2d2e:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40e0:3cdc::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40e0:3cdc:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40e1:67f::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40e1:67f:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40f0:2a3::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40f0:2a3:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40f0:5b6::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40f0:5b6:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40f0:6e4::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40f0:6e4:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40f0:708::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40f0:708:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40f1:490::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:40f1:490:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4120:fdf::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4120:fdf:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4120:5d57::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4120:5d57:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4120:5f35::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4120:5f35:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4120:952a::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4120:952a:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4120:e538::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4120:e538:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4150:d5::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4150:d5:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4150:41b::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4150:41b:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4150:6ee::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4150:6ee:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4150:6a31::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4150:6a31:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4151:7fc::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4151:7fc:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4160:2e2::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4160:2e2:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4160:39d::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4160:39d:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4160:3c7::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4160:3c7:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4160:3e5::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4160:3e5:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4160:77a::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4160:77a:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4170:851e::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4170:851e:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4170:ca4e::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4170:ca4e:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4170:f2f2::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4170:f2f2:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4170:fbf4::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4170:fbf4:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4171:3ae::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4171:3ae:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4180:1de4::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4180:1de4:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4180:7f8e::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4180:7f8e:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4180:ff19::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4180:ff19:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4181:5c::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4181:5c:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4181:d3::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:4181:d3:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41a0:6a4::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41a0:6a4:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41a0:706::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41a0:706:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41a1:3a7::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41a1:3a7:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41a1:53d::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41a1:53d:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41a1:98b::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41a1:98b:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41d0:5f3::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41d0:5f3:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41d0:cf8b::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41d0:cf8b:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41d0:dace::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41d0:dace:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41d1:344::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41d1:344:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41d1:5a3::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1900:41d1:5a3:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8170:462::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8170:462:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8170:4bb::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8170:4bb:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8171:d6::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8171:d6:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8171:5cf::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8171:5cf:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8171:7be::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8171:7be:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8180:1b0::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8180:1b0:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8180:411::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8180:411:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8180:60a::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8180:60a:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8180:6cf::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8180:6cf:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8180:6f0::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1901:8180:6f0:0:1::"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1f11:b5e:2a00::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1f14:40e:e300::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1f16:a08:b900::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1f18:66fc:d700::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1f1c:2d3:2400::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2600:1f1e:2fe:3600::/64"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c0c:803f::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c0c:809a::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c0c:80cf::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c0c:8129::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c0c:8193::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c0c:8206::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c0c:826f::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c0c:8285::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c0c:a017::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c0c:a09c::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c17:8131::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c17:a062::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c17:a0ef::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c17:b102::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c17:b139::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:1c17:b2b7::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f8:c01f:f97c::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f9:c01f:8068::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f9:c01f:c003::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a01:4f9:c01f:e08c::1"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a03:b0c0:1:e0::1a17:b001"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a03:b0c0:1:e0::1a17:b002"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a03:b0c0:1:e0::1a17:c001"
+added = 2026-12-07
+
+[[networks]]
+cidr = "2a03:b0c0:1:e0::1a17:c002"
+added = 2026-12-07
+
+[[networks]]
+cidr = "15.184.115.111"
+added = 2025-01-08
+removed = 2026-12-07
+note = "In the list b10c posted, no longer seen in the run of 2026-12-07."
+
+[[networks]]
+cidr = "15.185.133.203"
+added = 2025-01-08
+removed = 2026-12-07
+note = "In the list b10c posted, no longer seen in the run of 2026-12-07."
+
+[[networks]]
+cidr = "15.185.160.165"
+added = 2025-01-08
+removed = 2026-12-07
+note = "In the list b10c posted, no longer seen in the run of 2026-12-07."
+
+[[networks]]
+cidr = "16.24.85.251"
+added = 2025-01-08
+removed = 2026-12-07
+note = "In the list b10c posted, no longer seen in the run of 2026-12-07."
+
+[[networks]]
+cidr = "207.154.201.62"
+added = 2025-01-08
+removed = 2026-12-07
+note = "In the list b10c posted, no longer seen in the run of 2026-12-07."
