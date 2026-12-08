@@ -1,0 +1,28 @@
+name = "BTCSniper"
+summary = "Reconnects until it holds an inbound slot and pushes unsolicited spends of transactions broadcast seconds earlier, likely a sweeper bot for compromised keys."
+added = 2026-11-25
+tags = ["unsolicited-tx", "rapid-reconnect"]
+user_agents = ["/BTCSniper:3.2.47/", "/BTCSniper:3.2.48/"]
+
+description = """
+This entity connects to listening Bitcoin nodes with a `/BTCSniper` user agent
+and reconnects in rapid succession until one of its connections survives
+inbound eviction. It never requests anything from the nodes it connects to.
+
+It sends unsolicited transactions that spend outputs of transactions broadcast
+moments earlier, bumps their fee shortly after, and keeps re-sending them until
+the next block. It competes with other bots doing the same.
+
+The entity is likely a sweeper bot for compromised keys. For a node operator it
+is mostly a nuisance.
+"""
+
+[[references]]
+url = "https://bnoc.xyz/t/sweeper-bot-btcsniper-3-2-48/239"
+title = "bnoc.xyz: Sweeper bot /BTCSniper:3.2.48/"
+date = 2026-12-07
+
+[[networks]]
+cidr = "110.185.190.28"
+added = 2026-12-01
+note = "CHINANET (AS4134). Source of most connections, including the long-lived ones. A few other addresses have used the same user agent."
