@@ -1,0 +1,44 @@
+name = "ViaBTC bitpeer"
+summary = "Announces new blocks first but ignores witness block requests, stalling blocks-only nodes for up to 10 minutes per block."
+added = 2026-10-23
+tags = ["block-staller"]
+user_agents = ["/Satoshi:0.19.0.1/"]
+
+description = """
+This entity connects to listening Bitcoin nodes from three Amazon (AS16509)
+addresses with a `/Satoshi:0.19.0.1/` user agent. Its version message has
+`version=70015`, `blocks=0`, `us=0.0.0.0:0`, no transaction relay and only the
+`WITNESS` service flag, and it repeats `getaddr` every two minutes.
+
+The connections are likely ViaBTC's `bitpeer` client. It announces new block
+headers very quickly but only answers `MSG_BLOCK` requests, not the
+`MSG_WITNESS_BLOCK` requests Bitcoin Core sends. Some blocks are pushed without
+being requested.
+
+A node that requests the full block from the first announcer waits 10 minutes
+before asking another peer. This mostly affects `blocksonly` nodes, which do not
+use compact blocks, and regularly leaves them behind the tip. These peers are
+also how CVE-2024-52922 in Bitcoin Core was noticed.
+"""
+
+[[references]]
+url = "https://bnoc.xyz/t/block-staller-satoshi-0-19-0-1/214"
+title = "bnoc.xyz: Block staller /Satoshi:0.19.0.1/"
+date = 2026-11-20
+
+[[references]]
+url = "https://bitcoincore.org/en/2024/11/05/cb-stall-hindering-propagation/"
+title = "Bitcoin Core: CVE-2024-52922 - Hindered block propagation due to stalling peers"
+date = 2024-11-05
+
+[[networks]]
+cidr = "3.72.130.203"
+note = "Amazon (AS16509). The address observed stalling a blocksonly node."
+
+[[networks]]
+cidr = "54.228.82.138"
+note = "Amazon (AS16509)"
+
+[[networks]]
+cidr = "16.170.82.84"
+note = "Amazon (AS16509)"
