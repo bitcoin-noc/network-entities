@@ -1,0 +1,307 @@
+name = "Metrika-Bitnodes"
+summary = "A Bitnodes crawler on Amazon EC2 that dials every reachable node every 10 minutes and keeps long-lived connections open on which it only listens for transaction and block announcements."
+added = 2026-05-07
+tags = ["mass-connector", "tx-spy"]
+user_agents = ["/Metrika-Bitnodes:0.1/"]
+
+description = """
+This entity connects to listening Bitcoin nodes with the user agent
+`/Metrika-Bitnodes:0.1/` from three instances on Amazon EC2: two in `us-east-1`
+and, since 2026-10-16, one in `us-west-2`. It runs the open-source Bitnodes
+crawler, https://github.com/ayeowch/bitnodes, with a changed user agent. It has
+been seen on IPv4 and IPv6 only.
+
+Each instance opens two kinds of connections:
+
+- A short crawl connection to every reachable node every 10 minutes, with
+  `txrelay=0` and a fixed start height of `923118`.
+- A long-lived connection with `txrelay=1` that only sends and answers `ping`s.
+  It receives every `inv` and never requests a transaction or block.
+
+The long-lived connections show the entity when each node first announces a
+transaction. What the operator records is not known.
+
+The user agent points to Metrika, https://www.metrika.co, but this has not been
+confirmed.
+
+The IPv4 addresses change after hours to weeks and may since have been assigned
+to other AWS customers. The IPv6 addresses stay within five `/64` subnets.
+"""
+
+[[references]]
+url = "https://bnoc.xyz/t/tx-spy-metrika-bitnodes-0-1-on-aws/244"
+title = "bnoc.xyz: Tx-Spy: /Metrika-Bitnodes:0.1/ on AWS"
+date = 2026-12-08
+
+# IPv6: every address seen so far falls into one of five /64 subnets. The three
+# 2600:1f18:6418:96xx subnets belong to the same /56.
+
+[[networks]]
+cidr = "2600:1f18:3aea:7000::/64"
+added = 2026-05-16
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "2600:1f18:6418:9603::/64"
+added = 2026-05-16
+removed = 2026-07-22
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "2600:1f18:6418:9600::/64"
+added = 2026-05-30
+removed = 2026-07-08
+note = "Amazon EC2 us-east-1 (AS14618). Seen on four days only."
+
+[[networks]]
+cidr = "2600:1f18:6418:9607::/64"
+added = 2026-07-23
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "2600:1f13:787:c700::/64"
+added = 2026-12-02
+note = "Amazon EC2 us-west-2 (AS16509)."
+
+# IPv4: single EC2 addresses that change every few hours to weeks. An address with
+# `removed` set was no longer used after that day and may since belong to someone else.
+# Listed are the addresses seen for three hours or longer since 2026-10-22. Shorter-lived
+# ones (11 in that time) are left out. Of the at least 100 addresses used before that, only
+# the first one is listed.
+
+[[networks]]
+cidr = "35.174.230.74"
+added = 2026-05-07
+removed = 2026-05-14
+note = "Amazon EC2 us-east-1 (AS14618). The only address seen on the first day."
+
+[[networks]]
+cidr = "34.239.111.164"
+added = 2026-10-22
+removed = 2026-11-09
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "54.158.234.136"
+added = 2026-10-22
+removed = 2026-10-24
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "34.220.234.144"
+added = 2026-10-22
+removed = 2026-10-23
+note = "Amazon EC2 us-west-2 (AS16509)."
+
+[[networks]]
+cidr = "35.95.71.217"
+added = 2026-10-23
+removed = 2026-10-23
+note = "Amazon EC2 us-west-2 (AS16509)."
+
+[[networks]]
+cidr = "35.91.68.92"
+added = 2026-10-23
+removed = 2026-10-26
+note = "Amazon EC2 us-west-2 (AS16509)."
+
+[[networks]]
+cidr = "100.54.234.5"
+added = 2026-10-24
+removed = 2026-10-24
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "54.196.122.210"
+added = 2026-10-24
+removed = 2026-10-26
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "16.147.206.246"
+added = 2026-10-26
+removed = 2026-10-26
+note = "Amazon EC2 us-west-2 (AS16509)."
+
+[[networks]]
+cidr = "18.232.120.98"
+added = 2026-10-26
+removed = 2026-10-26
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "54.196.110.74"
+added = 2026-10-26
+removed = 2026-10-28
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "44.242.229.75"
+added = 2026-10-26
+removed = 2026-10-30
+note = "Amazon EC2 us-west-2 (AS16509)."
+
+[[networks]]
+cidr = "35.173.216.122"
+added = 2026-10-28
+removed = 2026-11-04
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "34.217.149.85"
+added = 2026-10-30
+removed = 2026-10-30
+note = "Amazon EC2 us-west-2 (AS16509)."
+
+[[networks]]
+cidr = "35.87.253.219"
+added = 2026-10-30
+removed = 2026-11-16
+note = "Amazon EC2 us-west-2 (AS16509)."
+
+[[networks]]
+cidr = "52.71.252.220"
+added = 2026-11-04
+removed = 2026-11-05
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "54.175.228.223"
+added = 2026-11-05
+removed = 2026-11-06
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "35.175.239.1"
+added = 2026-11-06
+removed = 2026-11-09
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "54.165.175.110"
+added = 2026-11-09
+removed = 2026-11-23
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "184.198.34.231"
+added = 2026-11-09
+removed = 2026-11-09
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "107.23.247.191"
+added = 2026-11-09
+removed = 2026-11-10
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "54.86.197.23"
+added = 2026-11-10
+removed = 2026-11-11
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "13.217.108.209"
+added = 2026-11-11
+removed = 2026-11-11
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "100.24.41.165"
+added = 2026-11-11
+removed = 2026-11-17
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "54.212.90.219"
+added = 2026-11-16
+removed = 2026-11-20
+note = "Amazon EC2 us-west-2 (AS16509)."
+
+[[networks]]
+cidr = "54.152.116.209"
+added = 2026-11-17
+removed = 2026-11-17
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "23.22.42.100"
+added = 2026-11-17
+removed = 2026-11-23
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "35.89.112.122"
+added = 2026-11-20
+removed = 2026-11-20
+note = "Amazon EC2 us-west-2 (AS16509)."
+
+[[networks]]
+cidr = "34.214.133.167"
+added = 2026-11-20
+removed = 2026-11-23
+note = "Amazon EC2 us-west-2 (AS16509)."
+
+[[networks]]
+cidr = "3.91.240.44"
+added = 2026-11-23
+removed = 2026-11-24
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "54.202.255.72"
+added = 2026-11-23
+removed = 2026-11-23
+note = "Amazon EC2 us-west-2 (AS16509)."
+
+[[networks]]
+cidr = "54.210.199.93"
+added = 2026-11-23
+removed = 2026-11-24
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "54.191.111.79"
+added = 2026-11-23
+removed = 2026-11-24
+note = "Amazon EC2 us-west-2 (AS16509)."
+
+[[networks]]
+cidr = "44.201.114.213"
+added = 2026-11-24
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "54.224.85.206"
+added = 2026-11-24
+removed = 2026-11-24
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "54.202.182.13"
+added = 2026-11-24
+removed = 2026-12-03
+note = "Amazon EC2 us-west-2 (AS16509)."
+
+[[networks]]
+cidr = "34.238.172.144"
+added = 2026-11-24
+removed = 2026-12-03
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "54.196.42.51"
+added = 2026-12-03
+note = "Amazon EC2 us-east-1 (AS14618)."
+
+[[networks]]
+cidr = "18.236.198.115"
+added = 2026-12-03
+removed = 2026-12-04
+note = "Amazon EC2 us-west-2 (AS16509)."
+
+[[networks]]
+cidr = "44.255.176.95"
+added = 2026-12-04
+note = "Amazon EC2 us-west-2 (AS16509)."
