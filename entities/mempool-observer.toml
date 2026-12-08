@@ -1,0 +1,28 @@
+name = "mempool-observer"
+summary = "Connects to every reachable node, reconnects constantly, and relays nearly all transactions without validating them, likely a mempool monitor."
+added = 2026-10-29
+tags = ["mass-connector", "rapid-reconnect"]
+user_agents = ["/mempool-observer:0.1.0/"]
+
+description = """
+This entity connects to listening Bitcoin nodes with a `/mempool-observer` user
+agent. It reconnects constantly, and almost all of its connections are evicted
+or stop responding within seconds.
+
+On the few connections that last, it announces nearly every transaction and
+relays transactions in both directions. It does not validate what it relays,
+and most of the transactions it serves are rejected.
+
+The entity is likely a mempool monitor that tries to hold a connection to every
+reachable node. For a node operator it is mostly a nuisance.
+"""
+
+[[references]]
+url = "https://bnoc.xyz/t/mempool-observer-0-1-0-relaying-all-transactions-to-everyone/242"
+title = "bnoc.xyz: /mempool-observer:0.1.0/ relaying all transactions to everyone"
+date = 2026-12-07
+
+[[networks]]
+cidr = "89.222.180.199"
+added = 2026-10-29
+note = "Dialog-K LLC (AS50668), Russia."
