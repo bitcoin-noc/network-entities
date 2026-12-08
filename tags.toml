@@ -9,3 +9,9 @@ description = "Listens for transaction announcements, likely to link transaction
 
 [tags.mass-connector]
 description = "Connects to all nodes on the network at once."
+
+[tags.unsolicited-tx]
+description = "Sends transactions without announcing them first and without being asked for them."
+
+[tags.rapid-reconnect]
+description = "Opens new connections in rapid succession, many of which are evicted right away."
