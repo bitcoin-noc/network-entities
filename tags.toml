@@ -18,3 +18,9 @@ description = "Opens new connections in rapid succession, many of which are evic
 
 [tags.block-staller]
 description = "Announces new blocks but does not send them when asked, delaying the nodes that request them."
+
+[tags.ignores-relay-flag]
+description = "Announces transactions to peers that set the version message's relay flag to false."
+
+[tags.non-standard-handshake]
+description = "Exhibits handshake behaviour inconsistent with the advertised protocol version."
