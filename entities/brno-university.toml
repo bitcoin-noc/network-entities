@@ -1,0 +1,64 @@
+name = "Brno University of Technology / netsearch.cz COINØMON"
+summary = "Holds long-lived connections to listening nodes under a Bitcoin Wallet user agent and collects transaction and address announcements. Likely related to netsearch.cz's COINØMON."
+added = 2023-05-15
+tags = ["tx-spy", "mass-connector"]
+user_agents = [
+  "/bitcoinj:0.16.5/Bitcoin Wallet:10.26/",
+  "/bitcoinj:0.16.2/Bitcoin Wallet:9.26/",
+]
+
+description = """
+This entity connects from a host at the Faculty of Information Technology of
+Brno University of Technology (`anton1.fit.vutbr.cz`, AS197451) to listening
+Bitcoin nodes and identifies as the Android Bitcoin Wallet. It usually holds
+two connections per node, which stay open for weeks.
+
+Nodes announce every transaction and relay addresses to it. The entity is
+likely a monitor that records which node announces which transaction when. It
+is likely related to COINØMON, a product of netsearch.cz.
+"""
+
+[[references]]
+url = "https://bnoc.xyz/t/tx-spy-brno-university-of-technology-147-229-8-240-anton1-fit-vutbr-cz-as197451/243"
+title = "bnoc.xyz: Tx-spy: Brno University of Technology (147.229.8.240, anton1.fit.vutbr.cz, AS197451)"
+date = 2026-12-08
+
+[[references]]
+url = "https://www.netsearch.cz/products/coinomon/"
+title = "netsearch.cz: COINØMON"
+date = 2026-12-08
+
+[[references]]
+url = "https://www.issworldtraining.com/ISS_WEBINARS/2022SeptBrno.htm"
+title = "ISS World webinar: Challenges in Geolocating Cryptocurrency Transactions for Law Enforcement Investigators"
+date = 2022-10-04
+
+[[networks]]
+cidr = "147.229.8.240"
+added = 2023-05-15
+note = "anton1.fit.vutbr.cz, Brno University of Technology (AS197451). Used by both instances."
+
+[[networks]]
+cidr = "2001:67c:1220:808:0:3110:93e5:8f0"
+added = 2026-10-22
+note = "Brno University of Technology (AS197451). First instance. The last 32 bits are 147.229.8.240."
+
+[[networks]]
+cidr = "2001:67c:1220:808:0:3120:93e5:8f0"
+added = 2026-10-22
+note = "Brno University of Technology (AS197451). Second instance."
+
+# Addresses used before the move to the two addresses above. The removal dates
+# are the last observation, not exact.
+
+[[networks]]
+cidr = "2001:67c:1220:808:d5:a28:cc2:27c5"
+added = 2023-05-15
+removed = 2025-12-31
+note = "Brno University of Technology (AS197451). Last observed 2025-12-31."
+
+[[networks]]
+cidr = "2001:67c:1220:808:f6:d81b:74a:ae60"
+added = 2023-05-15
+removed = 2026-03-21
+note = "Brno University of Technology (AS197451). Last observed 2026-03-21."
