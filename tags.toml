@@ -15,3 +15,6 @@ description = "Sends transactions without announcing them first and without bein
 
 [tags.rapid-reconnect]
 description = "Opens new connections in rapid succession, many of which are evicted right away."
+
+[tags.block-staller]
+description = "Announces new blocks but does not send them when asked, delaying the nodes that request them."
