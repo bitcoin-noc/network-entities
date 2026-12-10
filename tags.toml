@@ -18,3 +18,6 @@ description = "Opens new connections in rapid succession, many of which are evic
 
 [tags.block-staller]
 description = "Announces new blocks but does not send them when asked, delaying the nodes that request them."
+
+[tags.research-monitoring]
+description = "Measurements, research, or monitoring that names itself in its user agent and publishes data."
