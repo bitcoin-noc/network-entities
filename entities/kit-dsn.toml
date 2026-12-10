@@ -1,0 +1,112 @@
+name = "KIT DSN Bitcoin Network Monitor"
+summary = "Monitor nodes of the DSN research group at the Karlsruhe Institute of Technology that hold a connection to every reachable node and listen for transaction and block announcements."
+added = 2015-07-15
+tags = ["research-monitoring", "mass-connector"]
+user_agents = ["/dsn.tm.kit.edu/bitcoin:0.9.99/", "/dsn.kastel.kit.edu/bitcoin:28.0.0/"]
+
+description = """
+This entity is the Bitcoin network monitor of the DSN research group at the
+Karlsruhe Institute of Technology (KIT),
+https://www.dsn.kastel.kit.edu/bitcoin/. It connects to listening Bitcoin nodes
+from KIT and TU Darmstadt with two user agents:
+
+- `/dsn.tm.kit.edu/bitcoin:0.9.99/`, a modified bitcoind 0.10.
+- `/dsn.kastel.kit.edu/bitcoin:28.0.0/`, based on Bitcoin Core 28, also over
+  Tor. From 2024-11-26 until at least 2025-02-21, it identified as
+  `/Satoshi:28.0.0/`.
+
+Each monitor keeps a connection open to every reachable node, usually for days.
+It announces a start height of `-1`, sends a `getaddr`, and then only `ping`s
+and `pong`s. It receives every `inv` and `addr` and never requests, announces,
+or relays a transaction or block.
+
+The connections show the monitors when each node first announces a transaction
+or block.
+"""
+
+[[references]]
+url = "https://www.dsn.kastel.kit.edu/bitcoin/"
+title = "Bitcoin Network Monitor - DSN Research Group, KASTEL @ KIT"
+
+[[networks]]
+cidr = "129.13.189.202"
+added = 2024-04-26
+note = "KIT (AS34878). `/dsn.tm.kit.edu/bitcoin:0.9.99/`."
+
+[[networks]]
+cidr = "2a00:1398:4:2a03::bc12"
+added = 2025-09-05
+note = "KIT (AS34878). `/dsn.tm.kit.edu/bitcoin:0.9.99/`."
+
+[[networks]]
+cidr = "129.13.189.200"
+added = 2024-05-25
+note = "KIT (AS34878). `/dsn.tm.kit.edu/bitcoin:0.9.99/` until 2025-01-20, `/Satoshi:28.0.0/` from 2025-02-10, `/dsn.kastel.kit.edu/bitcoin:28.0.0/` from 2025-03-05."
+
+[[networks]]
+cidr = "2a00:1398:4:2a03::bc11"
+added = 2025-02-19
+note = "KIT (AS34878). `/Satoshi:28.0.0/` at first, then `/dsn.kastel.kit.edu/bitcoin:28.0.0/`."
+
+[[networks]]
+cidr = "129.13.189.217"
+added = 2024-11-26
+removed = 2025-01-20
+note = "KIT (AS34878). The Bitcoin Core 28 based monitor before it moved to `129.13.189.200`, as `/Satoshi:28.0.0/`."
+
+[[networks]]
+cidr = "2a00:1398:4:2a03::aa2"
+added = 2024-11-26
+removed = 2024-12-20
+note = "KIT (AS34878). `/Satoshi:28.0.0/` with a start height of `-1`."
+
+[[networks]]
+cidr = "141.20.33.66"
+added = 2024-05-15
+removed = 2025-01-20
+note = "Humboldt University Berlin (AS680, DFN). `/dsn.tm.kit.edu/bitcoin:0.9.99/`."
+
+[[networks]]
+cidr = "129.13.189.204"
+added = 2025-02-10
+removed = 2025-09-15
+note = "KIT (AS34878). `/dsn.tm.kit.edu/bitcoin:0.9.99/`."
+
+[[networks]]
+cidr = "2a00:1398:4:2a03:4e52:62ff:fe22:6c13"
+added = 2024-11-05
+removed = 2025-09-15
+note = "KIT (AS34878). `/dsn.tm.kit.edu/bitcoin:0.9.99/`."
+
+[[networks]]
+cidr = "2a00:1398:4:2a03:921b:eff:fe35:aed9"
+added = 2024-11-05
+removed = 2024-11-05
+note = "KIT (AS34878). `/dsn.tm.kit.edu/bitcoin:0.9.99/`. Seen on one day only."
+
+[[networks]]
+cidr = "141.52.36.57"
+added = 2025-10-13
+removed = 2026-11-16
+note = "KIT (AS34878). `/dsn.tm.kit.edu/bitcoin:0.9.99/`."
+
+[[networks]]
+cidr = "2a00:1398:4:2a05:4e52:62ff:fe22:6c13"
+added = 2025-10-13
+removed = 2026-11-16
+note = "KIT (AS34878). `/dsn.tm.kit.edu/bitcoin:0.9.99/`. Same interface identifier as the earlier address in `2a00:1398:4:2a03::/64`."
+
+[[networks]]
+cidr = "130.83.245.115"
+added = 2025-03-15
+note = "TU Darmstadt (AS8365). `/dsn.tm.kit.edu/bitcoin:0.9.99/`."
+
+[[networks]]
+cidr = "2001:41b8:810:40:be24:11ff:fe82:aeba"
+added = 2025-09-05
+note = "TU Darmstadt (AS8365). `/dsn.tm.kit.edu/bitcoin:0.9.99/`."
+
+[[networks]]
+cidr = "2001:41b8:810:40:f8d9:8dff:fed6:866d"
+added = 2026-10-23
+note = "TU Darmstadt (AS8365). `/dsn.tm.kit.edu/bitcoin:0.9.99/`."
