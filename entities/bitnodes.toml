@@ -1,0 +1,97 @@
+name = "Bitnodes"
+summary = "The bitnodes.io crawler, which connected to every reachable node about every 10 minutes and kept long-lived connections open on which it only listened for transaction and block announcements."
+added = 2013-05-09
+tags = ["mass-connector", "tx-spy", "research-monitoring"]
+inactive = 2026-04-30
+inactive_reason = "All connections from the crawler's addresses timed out on 2026-04-30 around 10:00 UTC, and none have been seen since."
+user_agents = ["/bitnodes.io:0.3/"]
+
+description = """
+This entity connected to listening Bitcoin nodes with the user agent
+`/bitnodes.io:0.3/` from a few addresses at Hetzner (AS24940). It is the
+crawler behind `bitnodes.io`, which estimates the size of the Bitcoin
+network by finding all reachable nodes. The crawler is open source:
+https://github.com/ayeowch/bitnodes.
+
+It opened two kinds of connections, each from its own addresses:
+
+- A short crawl connection to every reachable node about every 10 minutes, with
+  `txrelay=0`, from `88.198.10.156` and `2a01:4f8:222:291f::3`. Most were closed
+  right after the handshake, some after a `getaddr`.
+- A long-lived connection with `txrelay=1`, from `88.198.10.155` and
+  `2a01:4f8:222:291f::2`, that only sent and answered `ping`s. It received
+  every `inv` and never requested a transaction or block, and it was opened
+  again within minutes when a node restarted.
+
+The long-lived connections showed the entity when each node first announced a
+transaction or block. 
+
+On 2026-04-30 between 09:25 and 10:00 UTC the crawl connections stopped and
+all long-lived connections timed out.
+"""
+
+[[references]]
+url = "https://github.com/ayeowch/bitnodes"
+title = "ayeowch/bitnodes: the Bitnodes crawler"
+
+[[networks]]
+cidr = "88.198.10.156"
+added = 2023-03-29
+removed = 2026-04-30
+note = "Hetzner (AS24940), Germany. Short crawl connections."
+
+[[networks]]
+cidr = "88.198.10.155"
+added = 2023-03-29
+removed = 2026-04-30
+note = "Hetzner (AS24940), Germany. Long-lived listening connections."
+
+[[networks]]
+cidr = "2a01:4f8:222:291f::3"
+added = 2023-03-29
+removed = 2026-04-30
+note = "Hetzner (AS24940), Germany. Short crawl connections."
+
+[[networks]]
+cidr = "2a01:4f8:222:291f::2"
+added = 2023-03-29
+removed = 2026-04-30
+note = "Hetzner (AS24940), Germany. Long-lived connections."
+
+# Earlier servers, taken from the history of zone.tmpl in the source code. Not observed.
+
+[[networks]]
+cidr = "88.99.167.175"
+added = 2019-01-20
+removed = 2023-03-29
+note = "Hetzner (AS24940), Germany. From the source code, not observed."
+
+[[networks]]
+cidr = "2a01:4f8:10a:37ee::2"
+added = 2019-01-20
+removed = 2023-03-29
+note = "Hetzner (AS24940), Germany. From the source code, not observed."
+
+[[networks]]
+cidr = "136.243.139.96"
+added = 2016-03-22
+removed = 2019-01-20
+note = "Hetzner (AS24940), Germany. From the source code, not observed."
+
+[[networks]]
+cidr = "2a01:4f8:212:3b1f::2"
+added = 2016-03-22
+removed = 2019-01-20
+note = "Hetzner (AS24940), Germany. From the source code, not observed."
+
+[[networks]]
+cidr = "148.251.238.178"
+added = 2014-10-14
+removed = 2016-03-22
+note = "Hetzner (AS24940), Germany. From the source code, not observed."
+
+[[networks]]
+cidr = "2a01:4f8:202:81b1::2"
+added = 2014-10-14
+removed = 2016-03-22
+note = "Hetzner (AS24940), Germany. From the source code, not observed."
