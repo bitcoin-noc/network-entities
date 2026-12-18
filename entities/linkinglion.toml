@@ -1,7 +1,7 @@
 name = "LinkingLion"
 summary = "Connects from a few IP ranges with fake user agents and listens for transaction announcements, likely to link transactions to IP addresses."
 added = 2023-03-27
-tags = ["tx-spy", "mass-connector"]
+tags = ["tx-spy", "mass-connector", "rapid-reconnect"]
 
 description = """
 This entity connects from multiple IP address ranges to listening Bitcoin nodes
